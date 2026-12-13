@@ -12,6 +12,8 @@
 
 ---
 
+[Harbor 示例与 ACP 配置](docs/evaluation/) 适用于开发中的第 104 版。当前公开版本为[第 103 版](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.12.3)。
+
 ## Naby 是什么
 
 **Naby 是运行在你电脑上、会适应你的 AI 助手。** 无需了解神经网络：你只需说出需求，Naby 会自己为任务挑选模型、工具和程序——在值得的地方使用强大的云端模型，在注重隐私和成本的地方使用本地模型。

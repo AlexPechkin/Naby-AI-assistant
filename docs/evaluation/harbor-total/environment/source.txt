@@ -1,0 +1,5 @@
+Invoice 6702
+Subtotal: 1193
+Discount: 295
+Total: 898
+Items: 7

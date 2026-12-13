@@ -28,6 +28,8 @@ Use the [official download page](https://neuralaibaby.tech/download.html) for in
 
 Naby is proprietary desktop software. The profession packages have a [separate license](LICENSE.md#part-b--naby-professions-license-10). See the verified and in-progress folders below before choosing a workflow.
 
+[Try the Harbor task and see the ACP setup](docs/evaluation/) · Build 104 preview. The current public release is [build 103](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.12.3).
+
 ## Download
 
 | | Installer | |
