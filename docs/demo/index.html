@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Naby · Check the file</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#182a2b;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 40px,970px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid #c9d2cd}strong{font-size:23px;letter-spacing:-.05em}strong svg{vertical-align:-8px;margin-right:8px}small,.label{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.07em;color:#3e645e}
+h1{font-size:clamp(34px,6vw,61px);letter-spacing:-.065em;line-height:1.04;margin:32px 0 15px}p{margin:8px 0 18px;max-width:680px;color:#415758}
+.box{background:white;border:1px solid #cbd6d1;border-radius:20px;overflow:hidden;margin:26px 0 18px;display:grid;grid-template-columns:37% 1fr}
+section{padding:25px 28px}aside{background:#11383b;color:#f6f7ef;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}aside p,aside .label{color:#c6e7dc}aside p{font-size:14px}h2{font-size:20px;letter-spacing:-.04em;margin:4px 0 10px}
+button,.btn{border-radius:8px;background:#1a5550;border:1px solid #1a5550;color:white;cursor:pointer;padding:10px 14px;font:600 14px/1.4 system-ui;text-decoration:none;display:inline-block}button:hover,.btn:hover{filter:brightness(1.13)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #dd923c;outline-offset:3px}
+aside .btn{color:#0d3432;background:#c5f9c9;border-color:transparent}#more{color:#d5eee6;background:none;border-color:#789f93}
+pre,textarea,code{font:15px/1.55 ui-monospace,Consolas,monospace}pre{padding:18px;border:1px solid #457371;border-radius:10px;background:#0e2f31;margin-top:12px;color:#e2ffea;white-space:pre-wrap}
+textarea{display:block;color:inherit;width:100%;border:1px solid #c9d6d1;background:#f8faf8;border-radius:8px;resize:vertical;padding:12px;min-height:110px}
+hr{margin:22px 0;border:none;border-top:1px solid #dfe6e2}section p,footer{font-size:14px}
+#drop{border:1px dashed #7e9f93;border-radius:10px;padding:18px 14px;text-align:center;background:#f9fbfa}#drop.over{background:#e2ffe6}#notice{font-weight:600;font-size:15px;margin-top:10px}#notice:empty{margin:0}#notice.good{color:#156640}#notice.bad{color:#9e3b27}summary{cursor:pointer;color:#285e56;font-size:14px;margin:12px 0}#paste{min-height:66px;margin-bottom:8px}footer{color:#506662;padding-bottom:24px}footer a{color:#135e52}
+@media(max-width:740px){.box{grid-template-columns:1fr}section,aside{padding:20px}header{height:auto;padding:16px 0}main{width:min(100% - 26px,970px)}}
+</style>
+<main><header><strong><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#11524e"/><path d="M10 28V12l20 16V12" stroke="#d1ffd6" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Naby</strong><small>DESKTOP AGENT HARNESS &nbsp;/&nbsp; DEMO 01</small></header>
+<h1>Did the agent save the right file?</h1>
+<p>Give Naby a two-line document and a task. Check the actual output here. Run it again with new values or try the same task with another agent.</p>
+<div class="box"><aside>
+<div><div class="label">01 &nbsp; INPUT</div><h2>Get the sample</h2><pre id="sample"></pre><div class="row"><a class="btn" id="download" download="source.txt">Save source.txt</a><button type="button" id="more">New values</button></div></div>
+<div><p>Use a fresh task folder. Add the sample to the agent’s workspace. If needed, put the full file path in the prompt.</p>
+<p>For a local run in Naby, select a local model and enable local-only mode. Allow just reading the sample and writing the result.</p></div></aside>
+<div><section><div class="row"><div class="label">02 &nbsp; TASK</div><button id="copy">Copy prompt</button></div><h2>Ask the agent</h2>
+<textarea aria-label="Task prompt" id="prompt" readonly>Read source.txt and save just the number after Total to a new file named total.txt. Do not include any other text.</textarea>
+<div role="status" id="copied"></div>
+<hr><div class="label">03 &nbsp; CHECK</div><h2>Inspect the result</h2>
+<div id="drop"><button id="choose">Choose total.txt</button> &nbsp; or drop it here<input hidden type="file" id="file" accept=".txt"></div>
+<div id="notice" role="status"></div>
+<details><summary>Check pasted text instead</summary><textarea aria-label="Result text" id="paste" rows="2" placeholder="Paste the file contents"></textarea><button id="check">Check text</button></details>
+<p style="margin-bottom:0">This page checks the filename and exact number, ignoring surrounding whitespace. It cannot verify which app created the file or which model ran.</p></section></div></div>
+<footer><span>Files stay in this browser. No uploads or analytics.</span><a href="https://github.com/AlexPechkin/Naby-AI-assistant" rel="noopener noreferrer" target="_blank">Naby on GitHub ↗</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+let expected,version=0;
+function report(text,pass){$('notice').className=pass?'good':'bad';$('notice').textContent=text}
+function setup(batch,total){
+ version++;expected=String(total);const doc='Batch '+batch+'\nTotal: '+expected+'\n';
+ $('sample').textContent=doc;$('download').href='data:text/plain;charset=utf-8,'+encodeURIComponent(doc);
+ $('paste').value='';$('file').value='';report('',false);$('copied').textContent='';
+}
+setup(204,7385);
+$('more').onclick=()=>setup(100+Math.floor(Math.random()*900),1000+(Number(expected)-1000+1+Math.floor(Math.random()*8999))%9000);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copied').textContent='Prompt copied.'}catch{ $('prompt').select();$('copied').textContent='Press Ctrl+C or ⌘C to copy.'}};
+function compare(text,file){
+ const ok=text.trim()===expected;
+ report(ok?(file?'Pass · total.txt contains exactly '+expected+'.':'Text matches · filename unchecked.'):'Mismatch · expected only '+expected+'. Check the source and retry.',ok);
+}
+$('check').onclick=()=>{version++;compare($('paste').value,false)};
+$('paste').oninput=()=>{version++;report('',false)};
+async function inspectFile(files){
+ const stamp=++version;
+ if(files.length!==1||files[0].name!=='total.txt')return report('Choose exactly one file named total.txt.',false);
+ if(files[0].size>4096)return report('File too large for this one-number test.',false);
+ try{const t=await files[0].text();if(stamp===version)compare(t,true)}catch{if(stamp===version)report('Cannot read the file. Try another copy.',false)}
+}
+$('choose').onclick=()=>{$('file').value='';$('file').click()};
+$('file').onchange=e=>inspectFile(e.target.files);
+for(const name of ['dragover','drop'])window.addEventListener(name,e=>e.preventDefault());
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');inspectFile(e.dataTransfer.files)};
+</script></html>

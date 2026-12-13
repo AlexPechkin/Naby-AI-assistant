@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Naby — AI made simple" width="100%"></p>
 
 <p align="center">
-  <a href="https://neuralaibaby.tech/download.html"><img alt="Latest release" src="https://img.shields.io/badge/release-2026.10.31.11%20·%2050-7c6cf0"></a>
+  <a href="https://neuralaibaby.tech/download.html"><img alt="Naby" src="https://img.shields.io/badge/Naby-download-11524e"></a>
   <img alt="Windows · macOS · Linux" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-supported-2bb3a3">
   <a href="professions"><img alt="140 professions" src="https://img.shields.io/badge/professions-140-e8a33d"></a>
   <a href="https://boosty.to/neuroaibaby/donate"><img alt="Support on Boosty" src="https://img.shields.io/badge/❤%20support-Boosty-f15f2c"></a>
@@ -12,15 +12,21 @@
 
 ---
 
-## What is Naby
+## Naby · A desktop agent harness for local and cloud models
 
-**Naby is an AI assistant that lives on your computer and adapts to you.** You don't need to understand neural networks: you say what you need, and Naby picks the models, tools and programs for your task itself — the strong cloud ones where it pays off, and a local model where privacy and cost matter.
+Ask Naby to read a document, calculate a value and save the result. Inspect which tools ran and open the file it produced. Choose a model for each role or keep the task on a local model.
 
-- 🔒 **Your data stays with you.** Memory, chats and documents live on your PC; private tasks run on a local model.
-- 💸 **Lower costs.** Naby routes each task to the cheapest model that does it well and shows the honest price of a big job before it starts.
-- 🧩 **140 professions.** Lawyer, accountant, engineer, doctor, teacher, designer… Naby tunes its rules, task kinds, models, sources and programs to your work.
-- 🛠 **It improves itself.** Whatever is missing, ask for it — Naby adds it to itself, and once a week studies GitHub, forums and news of your profession.
-- 🤝 **A team when it pays off.** Parallel read-only helpers, a fresh-eyes reviewer, a task board for long jobs — and other agents via A2A, only on your rules.
+### Try one task with a local model
+
+1. [Download Naby](https://neuralaibaby.tech/download.html). Set up a compatible local model, then enable local-only mode.
+2. [Download the offline file checker](https://raw.githubusercontent.com/AlexPechkin/Naby-AI-assistant/main/docs/demo/index.html) and save it as index.html. In the browser, use Save Page As if you see the source code. Open it locally. It generates a two-line sample and a prompt.
+3. Give the sample and prompt to Naby. Drop the resulting file into the checker. Change the sample values and try again. A chat answer alone cannot pass the file check.
+
+The check runs in your browser. It validates one filename and one value. It cannot certify the model, tool history or network isolation.
+
+Use the [official download page](https://neuralaibaby.tech/download.html) for installers. The [signed update feed](https://neuralaibaby.tech/naby/update-v3.json) identifies the current application update. The update feed and the installer version may differ.
+
+Naby is proprietary desktop software. The profession packages have a [separate license](LICENSE.md#part-b--naby-professions-license-10). See the verified and in-progress folders below before choosing a workflow.
 
 ## Download
 
@@ -30,7 +36,7 @@
 | 🍎 **macOS 11+** | [**Naby_mac.zip**](https://neuralaibaby.tech/naby/dl.php?f=mac) | Unzip and drag *Naby.app* to *Applications* |
 | 🐧 **Linux** | [**Naby_Install_Linux.sh**](https://neuralaibaby.tech/naby/dl.php?f=linux) | `bash Naby_Install_Linux.sh` |
 
-All builds are signed by the author; Naby checks the signature of every update and updates itself. Also on the website: **[neuralaibaby.tech](https://neuralaibaby.tech/download.html)**. · GitHub: **[Releases](../../releases)**
+[Installer downloads](https://neuralaibaby.tech/download.html) · [GitHub releases](../../releases)
 
 ## First five minutes
 

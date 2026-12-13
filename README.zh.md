@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Naby — 让 AI 变简单" width="100%"></p>
 
 <p align="center">
-  <a href="https://neuralaibaby.tech/download.html"><img alt="最新版本" src="https://img.shields.io/badge/版本-2026.10.31.11%20·%2050-7c6cf0"></a>
+  <a href="https://neuralaibaby.tech/download.html"><img alt="Naby" src="https://img.shields.io/badge/Naby-download-11524e"></a>
   <img alt="Windows · macOS · Linux" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-支持-2bb3a3">
   <a href="professions"><img alt="140 个职业" src="https://img.shields.io/badge/职业-140-e8a33d"></a>
   <a href="https://boosty.to/neuroaibaby/donate"><img alt="在 Boosty 上支持" src="https://img.shields.io/badge/❤%20支持-Boosty-f15f2c"></a>
@@ -30,7 +30,7 @@
 | 🍎 **macOS 11+** | [**Naby_mac.zip**](https://neuralaibaby.tech/naby/dl.php?f=mac) | 解压后将 *Naby.app* 拖入“应用程序” |
 | 🐧 **Linux** | [**Naby_Install_Linux.sh**](https://neuralaibaby.tech/naby/dl.php?f=linux) | `bash Naby_Install_Linux.sh` |
 
-所有版本均由作者签名；Naby 会校验每次更新的签名并自动更新。网站下载：**[neuralaibaby.tech](https://neuralaibaby.tech/download.html)**。 · GitHub：**[Releases](../../releases)**
+[下载](https://neuralaibaby.tech/download.html) · [更新信息](https://neuralaibaby.tech/naby/update-v3.json) · [GitHub 历史版本](../../releases)
 
 ## 职业——向所有人开放
 
