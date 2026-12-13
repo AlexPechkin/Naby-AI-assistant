@@ -24,7 +24,7 @@
 
 Страница проверяет имя и содержимое файла локально. Она не устанавливает Наби и не определяет, какая модель выполнила задачу. Программа и пакеты профессий имеют разные [условия использования](LICENSE.md).
 
-[Пример задания Harbor и настройки ACP](docs/evaluation/) для готовящейся сборки 104. Сейчас доступна [сборка 103](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.12.3).
+[Сборка 104](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.13.3) · [Подключение Наби к Neovim через ACP и пример задания Harbor](docs/evaluation/). Введите /acp или /harbor в чате.
 
 ## Скачать
 

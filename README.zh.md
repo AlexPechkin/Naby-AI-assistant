@@ -12,7 +12,7 @@
 
 ---
 
-[Harbor 示例与 ACP 配置](docs/evaluation/) 适用于开发中的第 104 版。当前公开版本为[第 103 版](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.12.3)。
+[第 104 版](https://github.com/AlexPechkin/Naby-AI-assistant/releases/tag/v2026.12.13.3) · [通过 ACP 将 Naby 连接到 Neovim，并运行 Harbor 文件任务](docs/evaluation/)。
 
 ## Naby 是什么
 
